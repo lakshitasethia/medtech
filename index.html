@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediGuard AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(10, 17, 40, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 155, 123, 0.5);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 155, 123, 0.7);
+        }
+
+        /* Landing Page */
+        .landing-page {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 1;
+        }
+
+        .gradient-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .landing-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .landing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .landing-logo {
+            font-size: 40px;
+            font-weight: bold;
+            margin-left: 50px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .landing-logo:hover {
+            transform: scale(1.2) rotate(-3deg);
+        }
+
+        .landing-nav {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-right: 50px;
+        }
+
+        .landing-btn {
+            background: transparent;
+            color: #fff;
+            border: 1.5px solid rgba(255,255,255,0.18);
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-size: 20px;
+            font-weight: 600;
+            box-shadow: 0 8px 32px rgba(60,0,0,0.22);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(8px);
+            outline: none;
+        }
+
+        .landing-btn:hover {
+            background: linear-gradient(90deg, #FF9B7B 0%, #FF6B9D 100%);
+            box-shadow: 0 8px 32px rgba(255, 155, 123, 0.4);
+            transform: translateY(-2px) scale(1.04);
+        }
+
+        .landing-hero {
+            color: #fff;
+            margin-top: 260px;
+            margin-left: 50px;
+        }
+
+        .landing-hero h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .landing-hero p {
+            font-size: 20px;
+            line-height: 1.5;
+            font-weight: bold;
+        }
+
+        .contact-btn {
+            margin-top: 24px;
+        }
+
+        /* Auth Page */
+        .auth-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0A0E27 0%, #1a1332 50%, #2d1b4e 100%);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-page.active {
+            display: flex;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 155, 123, 0.6) 0%, rgba(255, 180, 162, 0.3) 50%, transparent 100%);
+            pointer-events: none;
+            filter: blur(1px);
+            animation: float ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(10px, -10px); }
+            50% { transform: translate(-5px, -20px); }
+            75% { transform: translate(-10px, -5px); }
+        }
+
+        .gradient-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            pointer-events: none;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            color: #fff;
+            font-size: 20px;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .auth-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 1.5rem;
+        }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .auth-logo-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFB4A2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.02em;
+        }
+
+        .auth-subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.05rem;
+            font-weight: 400;
+        }
+
+        .auth-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 180, 162, 0.15);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 60px rgba(255, 155, 123, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2.5rem;
+            padding: 0.4rem;
+            background: rgba(10, 14, 39, 0.5);
+            border-radius: 14px;
+            border: 1px solid rgba(255, 155, 123, 0.1);
+        }
+
+        .auth-toggle-btn {
+            flex: 1;
+            padding: 0.85rem;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .auth-toggle-btn.active {
+            background: linear-gradient(135deg, rgba(255, 155, 123, 0.25) 0%, rgba(255, 107, 157, 0.25) 100%);
+            border: 1px solid rgba(255, 155, 123, 0.4);
+            color: #FFB4A2;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1.1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 180, 162, 0.5);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3.2rem;
+            background: rgba(10, 14, 39, 0.6);
+            border: 1px solid rgba(255, 155, 123, 0.2);
+            border-radius: 12px;
+            color: #FFFFFF;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .form-input:focus {
+            border-color: rgba(255, 155, 123, 0.5);
+            background: rgba(10, 14, 39, 0.8);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1.1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: rgba(255, 180, 162, 0.5);
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.1rem;
+            background: linear-gradient(135deg, #FF9B7B 0%, #FF6B9D 100%);
+            border: none;
+            border-radius: 12px;
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(255, 155, 123, 0.4);
+            font-family: inherit;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255, 155, 123, 0.5);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-page {
+            display: none;
+            background: linear-gradient(135deg, #0A0E27 0%, #1a1332 50%, #2d1b4e 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .dashboard-page.active {
+            display: block;
+        }
+
+        .dashboard-bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 155, 123, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 107, 157, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .dashboard-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            background: rgba(10, 14, 39, 0.9);
+            border-bottom: 1px solid rgba(255, 155, 123, 0.15);
+            padding: 1.25rem 0;
+        }
+
+        .navbar-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            background: linear-gradient(135deg, #FFB4A2 0%, #FF9B7B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .navbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .dashboard-nav-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 155, 123, 0.3);
+            border-radius: 10px;
+            padding: 0.625rem 1.25rem;
+            color: #FFB4A2;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        .dashboard-nav-btn.active {
+            background: linear-gradient(135deg, rgba(255, 155, 123, 0.2) 0%, rgba(255, 107, 157, 0.2) 100%);
+            border-color: rgba(255, 155, 123, 0.5);
+        }
+
+        .icon-btn {
+            background: rgba(255, 155, 123, 0.1);
+            border: 1px solid rgba(255, 155, 123, 0.3);
+            border-radius: 12px;
+            padding: 0.625rem 0.75rem;
+            color: #FFB4A2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #F87171;
+        }
+
+        .dashboard-content {
+            position: relative;
+            z-index: 1;
+            color: #E8F1F5;
+            padding: 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            padding: 0.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 155, 123, 0.15);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 0.875rem 1.75rem;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(255, 155, 123, 0.25) 0%, rgba(255, 107, 157, 0.25) 100%);
+            border: 1px solid rgba(255, 155, 123, 0.4);
+            color: #FFB4A2;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 155, 123, 0.15);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 155, 123, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFB4A2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Input Grid */
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .input-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-field label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .input-field input,
+        .input-field select {
+            padding: 0.875rem 1rem;
+            background: rgba(10, 14, 39, 0.6);
+            border: 1px solid rgba(255, 155, 123, 0.2);
+            border-radius: 12px;
+            color: #FFFFFF;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .input-field input:focus,
+        .input-field select:focus {
+            border-color: rgba(255, 155, 123, 0.5);
+            background: rgba(10, 14, 39, 0.8);
+        }
+
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed rgba(255, 155, 123, 0.4);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            text-align: center;
+            background: rgba(255, 155, 123, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .file-upload:hover {
+            border-color: rgba(255, 155, 123, 0.6);
+            background: rgba(255, 155, 123, 0.1);
+        }
+
+        .file-upload input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #FFB4A2;
+        }
+
+        .upload-subtext {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 155, 123, 0.15);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 155, 123, 0.3);
+            box-shadow: 0 8px 24px rgba(255, 155, 123, 0.15);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .stat-change {
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Chart Container */
+        .chart-container {
+            background: rgba(10, 14, 39, 0.4);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 155, 123, 0.1);
+        }
+
+        .chart-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #FFB4A2;
+        }
+
+        /* Results Panel */
+        .results-panel {
+            background: linear-gradient(135deg, rgba(255, 155, 123, 0.15) 0%, rgba(255, 107, 157, 0.15) 100%);
+            border: 1px solid rgba(255, 155, 123, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(10, 14, 39, 0.4);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .result-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .result-label {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .result-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .result-status {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+
+        .status-normal {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10B981;
+        }
+
+        .status-warning {
+            background: rgba(245, 158, 11, 0.2);
+            color: #F59E0B;
+        }
+
+        .status-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: #EF4444;
+        }
+
+        /* 3D Model Section */
+        .model-3d-container {
+            background: linear-gradient(135deg, rgba(255, 155, 123, 0.1) 0%, rgba(255, 107, 157, 0.1) 100%);
+            border: 1px solid rgba(255, 155, 123, 0.25);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .model-placeholder {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 155, 123, 0.3) 0%, rgba(255, 107, 157, 0.2) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s ease-in-out infinite;
+            box-shadow: 0 0 60px rgba(255, 155, 123, 0.3);
+            margin-bottom: 2rem;
+        }
+
+        .model-icon {
+            font-size: 5rem;
+        }
+
+        .model-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFB4A2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .model-description {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 2rem;
+        }
+
+        .model-controls {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .model-btn {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 155, 123, 0.2);
+            border: 1px solid rgba(255, 155, 123, 0.4);
+            border-radius: 12px;
+            color: #FFB4A2;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .model-btn:hover {
+            background: rgba(255, 155, 123, 0.3);
+            border-color: rgba(255, 155, 123, 0.6);
+        }
+
+        /* Patient Queue (Doctor Dashboard) */
+        .patient-queue {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .patient-card {
+            background: rgba(10, 14, 39, 0.6);
+            border-radius: 16px;
+            padding: 1.75rem;
+            border: 1px solid rgba(255, 155, 123, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .patient-card:hover {
+            background: rgba(10, 14, 39, 0.8);
+            transform: translateX(4px);
+            border-color: rgba(255, 155, 123, 0.4);
+        }
+
+        .patient-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .patient-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .patient-time {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .risk-badge {
+            padding: 0.4rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .risk-high {
+            background: rgba(239, 68, 68, 0.2);
+            color: #EF4444;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+
+        .risk-medium {
+            background: rgba(245, 158, 11, 0.2);
+            color: #F59E0B;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+        }
+
+        .risk-low {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10B981;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+
+        .patient-symptoms {
+            background: rgba(255, 155, 123, 0.08);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .symptoms-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.4rem;
+        }
+
+        .symptoms-text {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .patient-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .confidence-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .confidence-value {
+            color: #FFB4A2;
+            font-weight: 700;
+        }
+
+        .review-btn {
+            padding: 0.625rem 1.25rem;
+            background: linear-gradient(135deg, #FF9B7B 0%, #FF6B9D 100%);
+            border: none;
+            border-radius: 10px;
+            color: #FFFFFF;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .review-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 155, 123, 0.4);
+        }
+
+        /* Two Column Layout */
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .two-col-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Prediction Card */
+        .prediction-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.05) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .prediction-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #10B981;
+            margin-bottom: 1rem;
+        }
+
+        .prediction-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .confidence-bar {
+            margin-top: 1rem;
+            background: rgba(10, 14, 39, 0.5);
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10B981 0%, #34D399 100%);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landingPage" class="landing-page">
+        <video class="bg-video" autoplay muted loop playsinline>
+            <source src="videos/scientific-animation-main.mp4" type="video/mp4">
+        </video>
+        <div class="gradient-overlay"></div>
+        
+        <div class="landing-content">
+            <header class="landing-header">
+                <div class="landing-logo">MediGuard AI</div>
+                <nav class="landing-nav">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <path d="M25 25L29 29M11 19C11 21.1217 11.8429 23.1566 13.3431 24.6569C14.8434 26.1571 16.8783 27 19 27C21.1217 27 23.1566 26.1571 24.6569 24.6569C26.1571 23.1566 27 21.1217 27 19C27 16.8783 26.1571 14.8434 24.6569 13.3431C23.1566 11.8429 21.1217 11 19 11C16.8783 11 14.8434 11.8429 13.3431 13.3431C11.8429 14.8434 11 16.8783 11 19Z" stroke="#fff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <path d="M11 20C11 24.9707 15.0293 29 20 29C24.9707 29 29 24.9707 29 20C29 15.0293 24.9707 11 20 11C15.0293 11 11 15.0293 11 20Z" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20.9033 11.042C20.9033 11.042 23.6033 14.597 23.6033 19.997C23.6033 25.397 20.9033 28.952 20.9033 28.952M19.1033 28.952C19.1033 28.952 16.4033 25.397 16.4033 19.997C16.4033 14.597 19.1033 11.042 19.1033 11.042M11.5703 23.147H28.4363M11.5703 16.847H28.4363" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <button class="landing-btn" onclick="showAuth()">Sign In</button>
+                </nav>
+            </header>
+
+            <div class="landing-hero">
+                <h1>MediGuard AI: Your Partner in<br>Medical Visualization</h1>
+                <p>Medically accurate 3D anatomy and pathology models and visualization services</p>
+                <button class="landing-btn contact-btn">Contact Us</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Page -->
+    <div id="authPage" class="auth-page">
+        <div id="particlesContainer"></div>
+        <div class="gradient-glow" style="top: 20%; right: 10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(255, 155, 123, 0.15) 0%, rgba(255, 107, 157, 0.1) 30%, transparent 70%);"></div>
+        <div class="gradient-glow" style="bottom: 15%; left: 5%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(255, 180, 162, 0.12) 0%, rgba(255, 155, 123, 0.08) 40%, transparent 70%); animation-direction: reverse;"></div>
+
+        <button class="close-btn" onclick="showLanding()">×</button>
+
+        <div class="auth-container">
+            <div class="auth-logo">
+                <div class="auth-logo-text">MediGuard AI</div>
+                <p class="auth-subtitle">Your Partner in Medical Visualization</p>
+            </div>
+
+            <div class="auth-card">
+                <div style="position: absolute; top: -50%; right: -20%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(255, 155, 123, 0.2) 0%, transparent 70%); border-radius: 50%; filter: blur(40px); pointer-events: none;"></div>
+
+                <div class="auth-toggle">
+                    <button class="auth-toggle-btn active" id="signinTab" onclick="switchAuthMode('signin')">Sign In</button>
+                    <button class="auth-toggle-btn" id="signupTab" onclick="switchAuthMode('signup')">Sign Up</button>
+                </div>
+
+                <form id="authForm" onsubmit="handleAuth(event)">
+                    <div class="form-group hidden" id="nameField">
+                        <label class="form-label">Full Name</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                            <input type="text" class="form-input" placeholder="Enter your full name" id="nameInput">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <input type="email" class="form-input" placeholder="you@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            <input type="password" class="form-input" placeholder="Enter your password" id="passwordInput" required style="padding-right: 3.2rem;">
+                            <button type="button" class="password-toggle" onclick="togglePassword()">
+                                <svg id="eyeIcon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">Sign In</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient Dashboard -->
+    <div id="patientDashboard" class="dashboard-page">
+        <div class="dashboard-bg-pattern"></div>
+        
+        <nav class="dashboard-navbar">
+            <div class="navbar-content">
+                <div class="dashboard-logo">MediGuard AI</div>
+                <div class="navbar-actions">
+                    <button class="dashboard-nav-btn active" onclick="switchDashboard('patient')">Patient Dashboard</button>
+                    <button class="dashboard-nav-btn" onclick="switchDashboard('doctor')">Doctor Dashboard</button>
+                    <button class="icon-btn">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                        </svg>
+                    </button>
+                    <button class="icon-btn logout-btn" onclick="logout()">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <!-- Tab Navigation -->
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="switchTab('input')">📝 Input Health Data</button>
+                <button class="tab-btn" onclick="switchTab('upload')">📄 Upload Report</button>
+                <button class="tab-btn" onclick="switchTab('results')">📊 Results & Analysis</button>
+                <button class="tab-btn" onclick="switchTab('history')">📈 Health History</button>
+                <button class="tab-btn" onclick="switchTab('3dmodel')">🧬 3D Model Viewer</button>
+            </div>
+
+            <!-- Input Health Data Tab -->
+            <div id="inputTab" class="tab-content active">
+                <div class="glass-card">
+                    <h2 class="card-title">Enter Your Health Metrics</h2>
+                    
+                    <form id="healthMetricsForm">
+                        <div class="input-grid">
+                            <div class="input-field">
+                                <label>Glucose Level (mg/dL)</label>
+                                <input type="number" placeholder="e.g., 95" id="glucose" required>
+                            </div>
+                            <div class="input-field">
+                                <label>Blood Pressure (Systolic)</label>
+                                <input type="number" placeholder="e.g., 120" id="bpSystolic" required>
+                            </div>
+                            <div class="input-field">
+                                <label>Blood Pressure (Diastolic)</label>
+                                <input type="number" placeholder="e.g., 80" id="bpDiastolic" required>
+                            </div>
+                            <div class="input-field">
+                                <label>Heart Rate (bpm)</label>
+                                <input type="number" placeholder="e.g., 72" id="heartRate" required>
+                            </div>
+                            <div class="input-field">
+                                <label>Temperature (°F)</label>
+                                <input type="number" step="0.1" placeholder="e.g., 98.6" id="temperature" required>
+                            </div>
+                            <div class="input-field">
+                                <label>Oxygen Saturation (%)</label>
+                                <input type="number" placeholder="e.g., 98" id="oxygen" required>
+                            </div>
+                            <div class="input-field">
+                                <label>Weight (lbs)</label>
+                                <input type="number" placeholder="e.g., 165" id="weight">
+                            </div>
+                            <div class="input-field">
+                                <label>Height (inches)</label>
+                                <input type="number" placeholder="e.g., 68" id="height">
+                            </div>
+                        </div>
+
+                        <div class="input-field" style="margin-bottom: 2rem;">
+                            <label>Current Symptoms (Optional)</label>
+                            <input type="text" placeholder="e.g., Headache, fatigue, dizziness" id="symptoms">
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            🔬 Analyze Health Data
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Upload Report Tab -->
+            <div id="uploadTab" class="tab-content">
+                <div class="glass-card">
+                    <h2 class="card-title">Upload Medical Report</h2>
+                    
+                    <div class="file-upload" id="fileUploadZone">
+                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="reportFile" onchange="handleFileSelect(event)">
+                        <div class="upload-icon">📄</div>
+                        <div class="upload-text">Drop your report here or click to browse</div>
+                        <div class="upload-subtext">Supports PDF, JPG, PNG (Max 10MB)</div>
+                        <div id="fileName" style="margin-top: 1rem; color: #FFB4A2; font-weight: 600;"></div>
+                    </div>
+
+                    <div id="extractedData" class="hidden" style="margin-top: 2rem;">
+                        <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #FFB4A2;">📋 Extracted Data (OCR Simulation)</h3>
+                        <div class="glass-card" style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.3);">
+                            <div id="extractedContent"></div>
+                        </div>
+                    </div>
+
+                    <button class="submit-btn" style="margin-top: 2rem;" onclick="processReport()">
+                        🧠 Process Report with AI
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results & Analysis Tab -->
+            <div id="resultsTab" class="tab-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.15);">
+                            <svg width="24" height="24" fill="none" stroke="#10B981" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-label">Overall Health</div>
+                        <div class="stat-value" style="color: #10B981;" id="overallHealth">Excellent</div>
+                        <div class="stat-change" style="color: #10B981;">↑ 5% from last month</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(255, 155, 123, 0.15);">
+                            <svg width="24" height="24" fill="none" stroke="#FFB4A2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-label">Risk Score</div>
+                        <div class="stat-value" style="color: #FFB4A2;" id="riskScore">Low</div>
+                        <div class="stat-change" style="color: #10B981;">↓ 12% improvement</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.15);">
+                            <svg width="24" height="24" fill="none" stroke="#F59E0B" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-label">AI Confidence</div>
+                        <div class="stat-value" style="color: #F59E0B;" id="aiConfidence">94.2%</div>
+                        <div class="stat-change" style="color: rgba(255, 255, 255, 0.6);">High accuracy</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(139, 92, 246, 0.15);">
+                            <svg width="24" height="24" fill="none" stroke="#8B5CF6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-label">Last Updated</div>
+                        <div class="stat-value" style="color: #8B5CF6; font-size: 1.2rem;">Just Now</div>
+                        <div class="stat-change" style="color: rgba(255, 255, 255, 0.6);">Real-time analysis</div>
+                    </div>
+                </div>
+
+                <!-- Results Panel -->
+                <div class="results-panel">
+                    <h3 style="font-size: 1.4rem; margin-bottom: 1.5rem; color: #FFB4A2;">🔬 Detailed Analysis</h3>
+                    
+                    <div class="result-item">
+                        <div>
+                            <div class="result-label">Glucose Level</div>
+                            <div class="result-value" id="glucoseResult" style="color: #10B981;">--</div>
+                        </div>
+                        <span class="result-status status-normal" id="glucoseStatus">Normal</span>
+                    </div>
+
+                    <div class="result-item">
+                        <div>
+                            <div class="result-label">Blood Pressure</div>
+                            <div class="result-value" id="bpResult" style="color: #10B981;">--</div>
+                        </div>
+                        <span class="result-status status-normal" id="bpStatus">Normal</span>
+                    </div>
+
+                    <div class="result-item">
+                        <div>
+                            <div class="result-label">Heart Rate</div>
+                            <div class="result-value" id="hrResult" style="color: #10B981;">--</div>
+                        </div>
+                        <span class="result-status status-normal" id="hrStatus">Normal</span>
+                    </div>
+
+                    <div class="result-item">
+                        <div>
+                            <div class="result-label">Oxygen Saturation</div>
+                            <div class="result-value" id="o2Result" style="color: #10B981;">--</div>
+                        </div>
+                        <span class="result-status status-normal" id="o2Status">Normal</span>
+                    </div>
+                </div>
+
+                <!-- AI Prediction -->
+                <div class="prediction-card">
+                    <div class="prediction-title">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        AI Health Prediction
+                    </div>
+                    <p class="prediction-text" id="predictionText">
+                        Based on your current health metrics, your vitals are within normal range. Continue maintaining a healthy lifestyle with regular exercise and balanced nutrition. No immediate concerns detected.
+                    </p>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width: 94%;" id="confidenceFill"></div>
+                    </div>
+                    <div style="margin-top: 0.5rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.6);">
+                        Confidence: <span style="color: #10B981; font-weight: 700;">94.2%</span>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="two-col-grid" style="margin-top: 2rem;">
+                    <div class="chart-container">
+                        <div class="chart-title">📈 Glucose Trend (Last 7 Days)</div>
+                        <canvas id="glucoseChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <div class="chart-title">💓 Heart Rate Variation</div>
+                        <canvas id="heartRateChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div id="historyTab" class="tab-content">
+                <div class="glass-card">
+                    <h2 class="card-title">Health History Timeline</h2>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title">📊 Comprehensive Health Metrics Over Time</div>
+                        <canvas id="historyChart"></canvas>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #FFB4A2;">Recent Checkups</h3>
+                        
+                        <div class="result-item">
+                            <div>
+                                <div class="result-label">February 15, 2026 - Annual Physical</div>
+                                <div style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.6); margin-top: 0.3rem;">
+                                    All vitals normal, cholesterol slightly elevated
+                                </div>
+                            </div>
+                            <span class="result-status status-normal">Completed</span>
+                        </div>
+
+                        <div class="result-item">
+                            <div>
+                                <div class="result-label">January 28, 2026 - Blood Work</div>
+                                <div style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.6); margin-top: 0.3rem;">
+                                    CBC normal, glucose 92 mg/dL
+                                </div>
+                            </div>
+                            <span class="result-status status-normal">Completed</span>
+                        </div>
+
+                        <div class="result-item">
+                            <div>
+                                <div class="result-label">December 10, 2025 - Follow-up</div>
+                                <div style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.6); margin-top: 0.3rem;">
+                                    BP improved to 118/78
+                                </div>
+                            </div>
+                            <span class="result-status status-normal">Completed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3D Model Tab -->
+            <div id="3dmodelTab" class="tab-content">
+                <div class="model-3d-container">
+                    <div class="model-placeholder">
+                        <div class="model-icon">🧬</div>
+                    </div>
+                    <div class="model-title">Interactive 3D Anatomy Viewer</div>
+                    <div class="model-description">
+                        Rotate, zoom, and explore detailed medical visualizations
+                    </div>
+                    <div class="model-controls">
+                        <button class="model-btn">🔄 Rotate Model</button>
+                        <button class="model-btn">🔍 Zoom In/Out</button>
+                        <button class="model-btn">📚 View Library</button>
+                    </div>
+                    <div style="margin-top: 2rem; font-size: 0.9rem; color: rgba(255, 255, 255, 0.5);">
+                        3D model integration coming soon. This will display interactive anatomical models.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctor Dashboard -->
+    <div id="doctorDashboard" class="dashboard-page">
+        <div class="dashboard-bg-pattern"></div>
+        
+        <nav class="dashboard-navbar">
+            <div class="navbar-content">
+                <div class="dashboard-logo">MediGuard AI</div>
+                <div class="navbar-actions">
+                    <button class="dashboard-nav-btn" onclick="switchDashboard('patient')">Patient Dashboard</button>
+                    <button class="dashboard-nav-btn active" onclick="switchDashboard('doctor')">Doctor Dashboard</button>
+                    <button class="icon-btn">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                        </svg>
+                    </button>
+                    <button class="icon-btn logout-btn" onclick="logout()">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <!-- Tab Navigation -->
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="switchDoctorTab('queue')">👥 Patient Queue</button>
+                <button class="tab-btn" onclick="switchDoctorTab('analytics')">📊 Analytics</button>
+                <button class="tab-btn" onclick="switchDoctorTab('alerts')">⚠️ Red Flags</button>
+                <button class="tab-btn" onclick="switchDoctorTab('reports')">📋 Reports</button>
+                <button class="tab-btn" onclick="switchDoctorTab('3dviewer')">🧬 3D Viewer</button>
+            </div>
+
+            <!-- Patient Queue Tab -->
+            <div id="queueTab" class="tab-content active">
+                <div class="stats-grid" style="margin-bottom: 2rem;">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(255, 155, 123, 0.15);">
+                            <svg width="24" height="24" fill="none" stroke="#FFB4A2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-label">Active Patients</div>
+                        <div class="stat-value" style="color: #FFB4A2;">24</div>
+                        <div class="stat-change" style="color: #10B981;">+3 today</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(239, 68, 68, 0.15);">
+                            <svg width="24" height="24" fill="none" stroke="#EF4444" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-label">High Risk</div>
+                        <div class="stat-value" style="color: #EF4444;">3</div>
+                        <div class="stat-change" style="color: rgba(255, 255, 255, 0.6);">Needs attention</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(16, 185, 129, 0.15);">
+                            <svg width="24" height="24" fill="none" stroke="#10B981" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                            </svg>
+                        </div>
+                        <div class="stat-label">Avg Confidence</div>
+                        <div class="stat-value" style="color: #10B981;">91.3%</div>
+                        <div class="stat-change" style="color: #10B981;">+2.1% vs yesterday</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(245, 158, 11, 0.15);">
+                            <svg width="24" height="24" fill="none" stroke="#F59E0B" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div class="stat-label">Avg Response Time</div>
+                        <div class="stat-value" style="color: #F59E0B;">2.3 min</div>
+                        <div class="stat-change" style="color: #10B981;">-12% improvement</div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <h2 class="card-title">🩺 Patient Triage Queue</h2>
+                    
+                    <div class="patient-queue">
+                        <!-- High Risk Patient -->
+                        <div class="patient-card" style="border-left: 4px solid #EF4444;">
+                            <div class="patient-header">
+                                <div>
+                                    <div class="patient-name">Sarah Johnson</div>
+                                    <div class="patient-time">5 minutes ago</div>
+                                </div>
+                                <div class="risk-badge risk-high">High Risk</div>
+                            </div>
+                            <div class="patient-symptoms">
+                                <div class="symptoms-label">Primary Symptoms</div>
+                                <div class="symptoms-text">Chest pain, shortness of breath, dizziness</div>
+                            </div>
+                            <div class="patient-footer">
+                                <div class="confidence-badge">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                    </svg>
+                                    AI Confidence: <span class="confidence-value">96.7%</span>
+                                </div>
+                                <button class="review-btn">Review Case →</button>
+                            </div>
+                        </div>
+
+                        <!-- Medium Risk Patient -->
+                        <div class="patient-card" style="border-left: 4px solid #F59E0B;">
+                            <div class="patient-header">
+                                <div>
+                                    <div class="patient-name">Michael Chen</div>
+                                    <div class="patient-time">12 minutes ago</div>
+                                </div>
+                                <div class="risk-badge risk-medium">Medium Risk</div>
+                            </div>
+                            <div class="patient-symptoms">
+                                <div class="symptoms-label">Primary Symptoms</div>
+                                <div class="symptoms-text">Severe headache, vision changes, nausea</div>
+                            </div>
+                            <div class="patient-footer">
+                                <div class="confidence-badge">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                    </svg>
+                                    AI Confidence: <span class="confidence-value">89.2%</span>
+                                </div>
+                                <button class="review-btn">Review Case →</button>
+                            </div>
+                        </div>
+
+                        <!-- Low Risk Patient -->
+                        <div class="patient-card" style="border-left: 4px solid #10B981;">
+                            <div class="patient-header">
+                                <div>
+                                    <div class="patient-name">Emily Davis</div>
+                                    <div class="patient-time">23 minutes ago</div>
+                                </div>
+                                <div class="risk-badge risk-low">Low Risk</div>
+                            </div>
+                            <div class="patient-symptoms">
+                                <div class="symptoms-label">Primary Symptoms</div>
+                                <div class="symptoms-text">Mild fever, fatigue, body aches</div>
+                            </div>
+                            <div class="patient-footer">
+                                <div class="confidence-badge">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                    </svg>
+                                    AI Confidence: <span class="confidence-value">94.1%</span>
+                                </div>
+                                <button class="review-btn">Review Case →</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab -->
+            <div id="analyticsTab" class="tab-content">
+                <div class="glass-card">
+                    <h2 class="card-title">📊 Hospital Performance Analytics</h2>
+                    
+                    <div class="chart-container">
+                        <div class="chart-title">Patient Volume & Triage Success Rate</div>
+                        <canvas id="doctorAnalyticsChart"></canvas>
+                    </div>
+
+                    <div class="stats-grid" style="margin-top: 2rem;">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Assessments</div>
+                            <div class="stat-value" style="color: #FFB4A2;">1,247</div>
+                            <div class="stat-change" style="color: #10B981;">+18% vs last month</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">False Positives</div>
+                            <div class="stat-value" style="color: #F59E0B;">3.2%</div>
+                            <div class="stat-change" style="color: #10B981;">-1.1% improvement</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">ER Reduction</div>
+                            <div class="stat-value" style="color: #10B981;">37%</div>
+                            <div class="stat-change" style="color: #10B981;">This month</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Patient Satisfaction</div>
+                            <div class="stat-value" style="color: #8B5CF6;">4.8/5</div>
+                            <div class="stat-change" style="color: #10B981;">+0.3 rating</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Red Flags Tab -->
+            <div id="alertsTab" class="tab-content">
+                <div class="glass-card">
+                    <h2 class="card-title">⚠️ Critical Alerts & Red Flags</h2>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 16px; padding: 1.5rem;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                                <svg width="24" height="24" fill="none" stroke="#EF4444" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                </svg>
+                                <div style="font-weight: 700; font-size: 1.1rem; color: #EF4444;">Sarah Johnson - URGENT</div>
+                            </div>
+                            <div style="font-size: 0.95rem; color: rgba(255, 255, 255, 0.8);">
+                                Possible cardiac event detected. Symptoms include severe chest pain, shortness of breath. Immediate escalation recommended.
+                            </div>
+                            <div style="margin-top: 1rem;">
+                                <button class="review-btn">🚨 Immediate Action Required</button>
+                            </div>
+                        </div>
+
+                        <div style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 16px; padding: 1.5rem;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                                <svg width="24" height="24" fill="none" stroke="#F59E0B" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                </svg>
+                                <div style="font-weight: 700; font-size: 1.1rem; color: #F59E0B;">Michael Chen - Monitor Closely</div>
+                            </div>
+                            <div style="font-size: 0.95rem; color: rgba(255, 255, 255, 0.8);">
+                                Neurological symptoms detected. Severe headache with vision changes. Recommend immediate imaging and consultation.
+                            </div>
+                            <div style="margin-top: 1rem;">
+                                <button class="review-btn">📋 Review & Escalate</button>
+                            </div>
+                        </div>
+
+                        <div style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 16px; padding: 1.5rem;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                                <svg width="24" height="24" fill="none" stroke="#10B981" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <div style="font-weight: 700; font-size: 1.1rem; color: #10B981;">System Status - All Clear</div>
+                            </div>
+                            <div style="font-size: 0.95rem; color: rgba(255, 255, 255, 0.8);">
+                                No additional critical alerts at this time. All other patients are stable or low-risk.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reportsTab" class="tab-content">
+                <div class="glass-card">
+                    <h2 class="card-title">📋 Generate Clinical Reports</h2>
+                    
+                    <div class="input-grid">
+                        <div class="input-field">
+                            <label>Report Type</label>
+                            <select>
+                                <option>Daily Summary</option>
+                                <option>Weekly Analytics</option>
+                                <option>Monthly Performance</option>
+                                <option>Patient Case Study</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label>Date Range</label>
+                            <select>
+                                <option>Last 7 Days</option>
+                                <option>Last 30 Days</option>
+                                <option>Last 3 Months</option>
+                                <option>Custom Range</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="submit-btn" style="margin-top: 1rem;">
+                        📄 Generate Report
+                    </button>
+
+                    <div style="margin-top: 3rem;">
+                        <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #FFB4A2;">Recent Reports</h3>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div class="result-item">
+                                <div>
+                                    <div class="result-label">Weekly Summary - Feb 10-16, 2026</div>
+                                    <div style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); margin-top: 0.3rem;">
+                                        147 patients assessed, 94.2% accuracy
+                                    </div>
+                                </div>
+                                <button class="model-btn">📥 Download</button>
+                            </div>
+
+                            <div class="result-item">
+                                <div>
+                                    <div class="result-label">Monthly Analytics - January 2026</div>
+                                    <div style="font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); margin-top: 0.3rem;">
+                                        612 patients, 37% ER reduction
+                                    </div>
+                                </div>
+                                <button class="model-btn">📥 Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3D Viewer Tab (Doctor) -->
+            <div id="3dviewerTab" class="tab-content">
+                <div class="model-3d-container">
+                    <div class="model-placeholder">
+                        <div class="model-icon">🧬</div>
+                    </div>
+                    <div class="model-title">Medical 3D Anatomy Library</div>
+                    <div class="model-description">
+                        Access detailed anatomical models for patient education and diagnosis
+                    </div>
+                    <div class="model-controls">
+                        <button class="model-btn">🫀 Cardiovascular</button>
+                        <button class="model-btn">🧠 Neurological</button>
+                        <button class="model-btn">🫁 Respiratory</button>
+                    </div>
+                    <div style="margin-top: 2rem; font-size: 0.9rem; color: rgba(255, 255, 255, 0.5);">
+                        3D model integration coming soon. This will display interactive anatomical models for clinical review.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html>
